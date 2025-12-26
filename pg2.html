@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 3</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+
+            /* TODO: Add your Page 3 background */
+            background-image: url("pg2.jpeg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            height: 100vh;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px 25px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        input {
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: pink;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>
+            If you could be a b!tch, you would love being a witch… 🧙‍♀✨<br><br>
+            And she was there for all the witches.<br><br>
+            Who am I talking about? 😉
+        </h2>
+
+        <input type="text" id="answer" placeholder="Type here…">
+        <br>
+        <button onclick="checkAnswer()">Submit</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            let userAns = document.getElementById("answer").value.trim().toLowerCase();
+            let msg = document.getElementById("message");
+
+            if (userAns === "hermione granger") {
+                msg.style.color = "lightgreen";
+                msg.innerHTML = "Correct! 🧙‍♀✨";
+                setTimeout(() => {
+                    window.location.href = "pg3.html"; // Next step: Gallery page!
+                }, 1200);
+            } 
+            else if (userAns === "hermione") {
+                msg.style.color = "#ffd700";
+                msg.innerHTML = "Gurl!!! Seriously everyone has a surname🧚‍♀";
+            }
+            else {
+                msg.style.color = "red";
+                msg.innerHTML = "Try again 😌";
+            }
+        }
+    </script>
+
+</body>
+</html>

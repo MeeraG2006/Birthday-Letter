@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Clue</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+
+            /* Change this when you add your background */
+            background-image: url("pg3.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            height: 100vh;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 20px 25px;
+            border-radius: 15px;
+            max-width: 85%;
+        }
+
+        input {
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: pink;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>
+            Idk if u wanna visit this place when we get rich  
+            but I definitely wanna go there with youuu 😌✈<br><br>
+            Ik Ik it’s not fair to make you guess MY dream place  
+            but still… guess it 😌💅
+        </h2>
+
+        <input type="text" id="answer" placeholder="Type here…">
+        <br>
+        <button onclick="checkAnswer()">Submit</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        let attempts = 0;
+
+        function checkAnswer() {
+            let userAns = document.getElementById("answer").value.trim().toLowerCase();
+            let msg = document.getElementById("message");
+
+            if (userAns === "singapore") {
+                msg.style.color = "lightgreen";
+                msg.innerHTML = "Yesss that’s the one! 🇸🇬✨";
+                setTimeout(() => {
+                    window.location.href = "key.html"; 
+                }, 1200);
+            } else {
+                attempts++;
+
+                if (attempts === 1) {
+                    msg.style.color = "gold";
+                    msg.innerHTML = "I told you we must get rich to visit this place… that doesn’t mean we’ll own an empire 💀💅";
+                }
+                else if (attempts === 2) {
+                    msg.style.color = "#00ffb3";
+                    msg.innerHTML = "Hint: A country with ‘R’ somewhere 🤭🌍";
+                }
+                else if (attempts === 3) {
+                    msg.style.color = "#ff69b4";
+                    msg.innerHTML = "Ahadishika danced to Alo Alo there!! 😌🕺✨ now u know";
+                }
+                else if (attempts === 4) {
+                    msg.style.color = "#87CEFA";
+                    msg.innerHTML = "Call Me 📱😌";
+                }
+                else {
+                    attempts = 1; // restart hints cycle
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

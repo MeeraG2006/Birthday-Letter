@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Key 🔑</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+
+            /* Background image */
+            background-image: url("fbg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #2b3a42;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 30px;
+            border-radius: 18px;
+            width: 340px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .question {
+            font-size: 20px;
+            letter-spacing: 6px;
+            margin: 15px 0 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            background-color: #9fd3f2;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #7ec3ea;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #cc4b4b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Fill in the blanks</h2>
+
+    <div class="question">
+        - P - -
+    </div>
+
+    <input 
+        type="text" 
+        id="key" 
+        placeholder="Type the word"
+        oninput="lettersOnly(this)"
+    >
+
+    <button onclick="checkKey()">Unlock</button>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+    function lettersOnly(input) {
+        input.value = input.value.replace(/[^a-zA-Z]/g, "");
+    }
+
+    function checkKey() {
+        let key = document.getElementById("key").value.trim().toLowerCase();
+        let msg = document.getElementById("msg");
+
+        if (key === "open") {
+            window.location.href = "poem.html";
+        } else {
+            msg.innerHTML = "Almost… look at the letters again 💭";
+        }
+    }
+</script>
+
+</body>
+</html>

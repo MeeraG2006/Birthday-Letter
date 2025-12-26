@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter I Carry</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #cfeaf7;
+    }
+
+    .frame {
+        background-image: url("frame.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 90vw;
+        max-width: 420px;
+        aspect-ratio: 3 / 5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .poem-box {
+        width: 68%;
+        height: 74%;
+        text-align: center;
+        color: #333;
+        overflow: hidden;
+        padding: 6px;
+    }
+
+    .title {
+        font-family: "Baskerville Old Face", "Times New Roman", serif;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .poem {
+        font-family: "Bell MT", "Georgia", serif;
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .poem p {
+        margin: 0 0 6px 0;
+    }
+
+    .hug {
+        margin-top: 6px;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 2s ease;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+    <div class="poem-box">
+        <div class="title">A Letter I Carry</div>
+
+        <div class="poem">
+            <p>
+                You are the happiest memory I have ever held,<br>
+                and the happiest present I continue to hold.<br>
+                You know how terribly I miss you.
+            </p>
+
+            <p>
+                The older I get, the heavier your absence feels.<br>
+                When nothing turns out well, I truly wish to have you by my side—<br>
+                just being there, silent, unaware of how effortlessly you calm me.
+            </p>
+
+            <p>
+                When everything feels right, I miss you even more,<br>
+                not having you beside me to witness the wild joy I become.<br>
+                And when life turns monotonous, I miss you<br>
+                for all the moments that count.
+            </p>
+
+            <p>
+                You are the only person<br>
+                with whom I let my vulnerability be felt,<br>
+                be understood.<br>
+                You are the silent pride I always carry,<br>
+                and I will continue to carry you.<br>
+                You are someone I thank God for giving me.
+            </p>
+
+            <p>
+                I’m glad you’ve found great people around you<br>
+                when you tell me you are happy.<br>
+                I know I’m the one who’s always busy—<br>
+                but remember, I am never too busy to be there for you,<br>
+                and I will never let myself be busy beyond your reach.
+            </p>
+
+            <p>
+                Please never be so strong that you feel<br>
+                you must sort everything out alone.<br>
+                When things get out of hand,<br>
+                please never carry them on your own.<br>
+                Not even your mess could ever be a disturbance to me.
+            </p>
+
+            <p>
+                The older I get, maybe the wiser I become.<br>
+                But the younger part of me will always remain—<br>
+                wanting to have you with me,<br>
+                to live life as if it had just begun.
+            </p>
+
+            <p>
+                Happiest Birthday, BBG. 🎂<br>
+                You are loved—always.
+            </p>
+
+            <div class="hug">🫂</div>
+        </div>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="poemMusic" loop>
+    <source src="poem.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById("poemMusic");
+    const hug = document.querySelector(".hug");
+
+    let volume = 0;
+
+    document.addEventListener("click", () => {
+        music.volume = 0;
+        music.play();
+
+        const fade = setInterval(() => {
+            if (volume < 0.4) {
+                volume += 0.02;
+                music.volume = volume;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+
+        setTimeout(() => {
+            hug.style.opacity = 1;
+        }, 6000);
+
+    }, { once: true });
+</script>
+
+</body>
+</html>
